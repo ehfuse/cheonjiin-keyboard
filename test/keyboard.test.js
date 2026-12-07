@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 // DOM 없이 돌리는 가벼운 흉내 — 키보드 그리기 · 길게 누르기 · 대문자 · inputmode 를 본다
-class Ev { constructor(type, init = {}) { this.type = type; this.bubbles = !!init.bubbles; this.defaultPrevented = false; } preventDefault() { this.defaultPrevented = true; } }
+class Ev { constructor(type, init = {}) { this.type = type; this.bubbles = !!init.bubbles; this.defaultPrevented = false; } preventDefault() { this.defaultPrevented = true; } stopPropagation() { this.stopped = true; } }
 globalThis.Event = Ev;
 class El {
     constructor(tag) { this.tagName = tag; this.attrs = {}; this.children = []; this.listeners = {}; this.className = ""; this._html = ""; this.dataset = {}; this.parent = null; const st = {}; this.style = { setProperty: (k, v) => (st[k] = v), removeProperty: (k) => delete st[k], getPropertyValue: (k) => st[k] ?? "" }; }

@@ -1,6 +1,6 @@
 {
   "name": "@ehfuse/cheonjiin-keyboard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "천지인 한글 화면 키보드 — 조합 엔진 · 영문 QWERTY · 기호 판 · 길게 눌러 숫자 · 기호, 바닐라 핵심 + React 감싸개",
   "type": "module",
   "main": "./src/index.js",

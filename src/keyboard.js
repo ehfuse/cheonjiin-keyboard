@@ -225,9 +225,11 @@ export function createCheonjiinKeyboard(opts) {
         return b && el.contains(b) ? { b, k: list[Number(b.dataset.i)] } : null;
     };
     const onDown = (e) => {
+        // 판 어디를 눌러도(키 사이 빈틈 포함) 칸 포커스를 빼앗지 않고, 누름은 판이 받는다(바깥 백드롭으로 새지 않게)
+        e.preventDefault();
+        e.stopPropagation();
         const hit = keyOf(e);
         if (!hit) return;
-        e.preventDefault();
         longDone = false;
         clearTimeout(timer);
         if (hit.k.sub) {
@@ -240,6 +242,7 @@ export function createCheonjiinKeyboard(opts) {
     };
     const stop = () => clearTimeout(timer);
     const onClick = (e) => {
+        e.stopPropagation();
         const hit = keyOf(e);
         if (!hit) return;
         if (longDone) {
@@ -250,7 +253,7 @@ export function createCheonjiinKeyboard(opts) {
     };
     const noMenu = (e) => keyOf(e) && e.preventDefault();
     el.addEventListener("pointerdown", onDown);
-    el.addEventListener("mousedown", (e) => keyOf(e) && e.preventDefault());
+    el.addEventListener("mousedown", (e) => e.preventDefault());
     el.addEventListener("pointerup", stop);
     el.addEventListener("pointercancel", stop);
     el.addEventListener("pointerleave", stop, true);
