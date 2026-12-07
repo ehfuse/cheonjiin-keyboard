@@ -1,0 +1,61 @@
+{
+  "name": "@ehfuse/cheonjiin-keyboard",
+  "version": "0.1.0",
+  "description": "천지인 한글 화면 키보드 — 조합 엔진 · 영문 QWERTY · 기호 판 · 길게 눌러 숫자 · 기호, 바닐라 핵심 + React 감싸개",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./src/react.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "src",
+    "style.css",
+    "index.d.ts",
+    "react.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "korean",
+    "hangul",
+    "cheonjiin",
+    "keyboard",
+    "virtual-keyboard",
+    "ime",
+    "vanilla",
+    "react"
+  ],
+  "author": "김영진 (Kim Young Jin) <ehfuse@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ehfuse/cheonjiin-keyboard.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
