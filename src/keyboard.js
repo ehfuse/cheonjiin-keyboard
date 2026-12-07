@@ -33,7 +33,7 @@ const ICON_SPACE = SVG('<path d="M4 9v5h20V9"/>');
 const ICON_SHIFT = SVG('<path d="M14 3l-8 8h4.5v6h7v-6H22z"/>');
 const ICON_SHIFT_LOCK = SVG('<path d="M14 3l-8 8h4.5v6h7v-6H22z" fill="currentColor"/>');
 /** ⇧ 두 번 연달아 누르면 고정이 되는 시간(ms) */
-export const SHIFT_LOCK_MS = 400;
+export const SHIFT_LOCK_MS = 500;
 /** 크기 옵션 → CSS 변수(숫자는 px) */
 const SIZE_VARS = { keyFontSize: "--cjk-key-font-size", koFontSize: "--cjk-ko-font-size", fnFontSize: "--cjk-fn-font-size", iconSize: "--cjk-icon-size", hintFontSize: "--cjk-hint-font-size" };
 export function applySizeVars(el, opts) {
@@ -175,7 +175,8 @@ export function createCheonjiinKeyboard(opts) {
                 shiftAt = now;
                 render();
             };
-            const sh = { ...fnKey(shift === 2 ? ICON_SHIFT_LOCK : ICON_SHIFT, shift === 2 ? "대문자 고정" : shift === 1 ? "대문자 한 글자" : "대문자", pressShift, 1.5), on: shift > 0 };
+            // ⇧ 는 손이 닿는 순간(pointerdown) 바꾼다 — click 을 기다리면 빠른 두 번 누름에서 click 하나가 빠지거나(손가락이 조금 움직임 · 다시 그린 키) 간격이 늘어 고정이 안 됐다
+            const sh = { ...fnKey(shift === 2 ? ICON_SHIFT_LOCK : ICON_SHIFT, shift === 2 ? "대문자 고정" : shift === 1 ? "대문자 한 글자" : "대문자", pressShift, 1.5), on: shift > 0, down: true };
             return [
                 numRow,
                 EN_ROWS[0].split("").map((ch, i) => L(ch, SYM_ROWS[0][i])),
@@ -232,6 +233,11 @@ export function createCheonjiinKeyboard(opts) {
         if (!hit) return;
         longDone = false;
         clearTimeout(timer);
+        if (hit.k.down) {
+            if (e.button > 0) return;
+            hit.k.press();
+            return;
+        }
         if (hit.k.sub) {
             const sub = hit.k.sub;
             timer = window.setTimeout(() => {
@@ -249,6 +255,8 @@ export function createCheonjiinKeyboard(opts) {
             longDone = false;
             return;
         }
+        // 누를 때 바뀌는 키(⇧)는 pointerdown 에서 이미 눌렀다 — 키보드(Enter · Space)로 누른 click(detail 0)만 받는다
+        if (hit.k.down && e.detail !== 0) return;
         hit.k.press();
     };
     const noMenu = (e) => keyOf(e) && e.preventDefault();

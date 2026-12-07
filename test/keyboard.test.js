@@ -107,6 +107,33 @@ test("⇧ 세 상태 — 한 번은 한 글자 뒤 꺼짐, 두 번은 고정 유
     await tap(kb, "대문자 고정"); assert.equal(state(), "꺼짐");
     await tap(kb, "대문자"); await sleep(260); await tap(kb, "대문자 한 글자"); assert.equal(state(), "꺼짐");
 });
+test("처음 열자마자 영문 판으로 바꿔 ⇧ 두 번 → 고정 · ⇧ 한 번 → 한 글자 뒤 꺼짐", async () => {
+    const state = (kb) => (kb.element.innerHTML.includes('aria-label="대문자 고정"') ? "고정" : kb.element.innerHTML.includes('aria-label="대문자 한 글자"') ? "한 번" : "꺼짐");
+    {
+        const input = new Input();
+        const kb = createCheonjiinKeyboard({ input });
+        await tap(kb, "영문으로");
+        await tap(kb, "대문자"); await sleep(150); await tap(kb, "대문자 한 글자");
+        assert.equal(state(kb), "고정");
+        await tap(kb, "a"); await tap(kb, "b"); assert.equal(input.value, "AB"); assert.equal(state(kb), "고정");
+    }
+    {
+        const input = new Input();
+        const kb = createCheonjiinKeyboard({ input });
+        await tap(kb, "영문으로");
+        await tap(kb, "대문자"); assert.equal(state(kb), "한 번");
+        await tap(kb, "a"); await tap(kb, "b"); assert.equal(input.value, "Ab"); assert.equal(state(kb), "꺼짐");
+    }
+});
+test("⇧ 는 pointerdown 에서 바뀐다 — click 이 빠져도 두 번이면 고정, 뒤따르는 click 으로 두 번 세지 않음, 키보드 click(detail 0)은 받음", async () => {
+    const kb = createCheonjiinKeyboard({ input: new Input(), mode: "en" });
+    const state = () => (kb.element.innerHTML.includes('aria-label="대문자 고정"') ? "고정" : kb.element.innerHTML.includes('aria-label="대문자 한 글자"') ? "한 번" : "꺼짐");
+    const fire = (name, t, extra = {}) => kb.element.dispatchEvent(Object.assign(new Ev(t), { target: find(kb, name), ...extra }));
+    fire("대문자", "pointerdown", { button: 0 }); assert.equal(state(), "한 번");
+    fire("대문자 한 글자", "click", { detail: 1 }); assert.equal(state(), "한 번", "뒤따르는 click 은 세지 않는다");
+    fire("대문자 한 글자", "pointerdown", { button: 0 }); assert.equal(state(), "고정", "click 없이 두 번 닿으면 고정");
+    fire("대문자 고정", "click", { detail: 0 }); assert.equal(state(), "꺼짐", "키보드 click 은 누름");
+});
 test("천지인 기호 판 — 세 쪽 넘김(3/3 다음 1/3) · [가] 로 돌아가기 · [123] 숫자 판", async () => {
     const input = new Input();
     const kb = createCheonjiinKeyboard({ input });

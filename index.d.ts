@@ -12,7 +12,7 @@ export interface CjState {
 export const CYCLE_MS: number;
 /** 길게 누르기 판정 시간(ms, 기본 400) */
 export const LONG_PRESS_MS: number;
-/** ⇧ 두 번 눌러 고정되는 시간(ms, 기본 400) */
+/** ⇧ 두 번 눌러 고정되는 시간(ms, 기본 500 — 두 번 닿은 사이) */
 export const SHIFT_LOCK_MS: number;
 export const CJ_KEYS: readonly CjKey[];
 
@@ -49,7 +49,7 @@ export interface KeyboardOptions {
     longPressMs?: number;
     /** 같은 키 연타(ms, 기본 1000) */
     cycleMs?: number;
-    /** ⇧ 두 번 눌러 고정(ms, 기본 400) */
+    /** ⇧ 두 번 눌러 고정(ms, 기본 500) */
     shiftLockMs?: number;
     /** 칸에 inputmode="none" 을 줄지(기본 true — 시스템 키보드가 안 올라온다, destroy 때 되돌림) */
     setInputMode?: boolean;

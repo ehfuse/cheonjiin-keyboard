@@ -73,7 +73,7 @@ export function NameForm() {
 | `maxLength` | `number` | `input.maxLength` | 최대 글자 수 |
 | `longPressMs` | `number` | `400` | 길게 누르기 판정 시간 |
 | `cycleMs` | `number` | `1000` | 같은 키 연타 판정 시간 |
-| `shiftLockMs` | `number` | `400` | ⇧ 두 번 눌러 고정되는 시간 |
+| `shiftLockMs` | `number` | `500` | ⇧ 두 번 눌러 고정되는 시간(두 번 닿은 사이 — ⇧ 는 손이 닿는 순간 바뀐다) |
 | `setInputMode` | `boolean` | `true` | 칸에 `inputmode="none"` 을 줄지 |
 | `enterLabel` | `string` | `"입력"` | ↵ 키 읽기 이름(화면 읽기 프로그램) |
 | `ariaLabel` | `string` | `"화면 키보드"` | 판 읽기 이름 |
@@ -125,7 +125,7 @@ cjText(s); // "기"
   |---|---|---|
   | 꺼짐 | — | 테두리 화살표, 키 글자 색 |
   | 한 번 | 한 번 누름 — 대문자 한 글자를 치면 저절로 꺼짐 | 테두리 화살표, 강조 색(`--cjk-accent`) |
-  | 고정 | 400ms(`shiftLockMs`) 안에 두 번 누름 — 계속 대문자 | 채운 화살표, 강조 색 |
+  | 고정 | 500ms(`shiftLockMs`) 안에 두 번 누름 — 계속 대문자 | 채운 화살표, 강조 색 |
 
   한 번 상태에서 늦게 다시 누르거나 고정 상태에서 누르면 꺼집니다. 글자 키 표시도 대문자 · 소문자로 바뀝니다.
 
