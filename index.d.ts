@@ -12,6 +12,8 @@ export interface CjState {
 export const CYCLE_MS: number;
 /** 길게 누르기 판정 시간(ms, 기본 400) */
 export const LONG_PRESS_MS: number;
+/** ⇧ 두 번 눌러 고정되는 시간(ms, 기본 400) */
+export const SHIFT_LOCK_MS: number;
 export const CJ_KEYS: readonly CjKey[];
 
 export function cjEmpty(): CjState;
@@ -30,7 +32,8 @@ export function cjText(s: CjState): string;
 /** 자모 줄 → 음절 */
 export function composeJamo(jamo: string[]): string;
 
-export type KeyboardMode = "ko" | "en" | "sym";
+/** ko 천지인 · en 영문 QWERTY · sym 영문 쪽 기호(두 쪽) · ksym 천지인 쪽 기호(세 쪽) · num 천지인 숫자 */
+export type KeyboardMode = "ko" | "en" | "sym" | "ksym" | "num";
 export interface KeyboardOptions {
     /** 글자를 넣을 칸 */
     input: HTMLInputElement;
@@ -46,6 +49,8 @@ export interface KeyboardOptions {
     longPressMs?: number;
     /** 같은 키 연타(ms, 기본 1000) */
     cycleMs?: number;
+    /** ⇧ 두 번 눌러 고정(ms, 기본 400) */
+    shiftLockMs?: number;
     /** 칸에 inputmode="none" 을 줄지(기본 true — 시스템 키보드가 안 올라온다, destroy 때 되돌림) */
     setInputMode?: boolean;
     /** ↵ 키 읽기 이름(기본 "입력") */
@@ -56,6 +61,16 @@ export interface KeyboardOptions {
     mode?: KeyboardMode;
     /** 판에 더할 클래스 */
     className?: string;
+    /** 글자 키(영문 · 숫자 · 기호) 글자 크기 → --cjk-key-font-size (숫자는 px) */
+    keyFontSize?: number | string;
+    /** 한글 자모 키 글자 크기 → --cjk-ko-font-size */
+    koFontSize?: number | string;
+    /** 기능 키 글자(.,?! · @ · !#1 · 한/영 · ABC) 크기 → --cjk-fn-font-size */
+    fnFontSize?: number | string;
+    /** ⌫ ↵ ␣ ⇧ 아이콘 폭 → --cjk-icon-size */
+    iconSize?: number | string;
+    /** 오른쪽 위 작은 숫자 · 기호 → --cjk-hint-font-size */
+    hintFontSize?: number | string;
 }
 export interface CheonjiinKeyboard {
     readonly element: HTMLDivElement;
@@ -67,3 +82,5 @@ export interface CheonjiinKeyboard {
     destroy(): void;
 }
 export function createCheonjiinKeyboard(options: KeyboardOptions): CheonjiinKeyboard;
+/** 크기 옵션을 판(.cjk-keyboard)의 CSS 변수로 적는다 */
+export function applySizeVars(el: HTMLElement, sizes: Pick<KeyboardOptions, "keyFontSize" | "koFontSize" | "fnFontSize" | "iconSize" | "hintFontSize">): void;

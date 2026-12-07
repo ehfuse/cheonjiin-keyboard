@@ -9,6 +9,7 @@ export interface CheonjiinKeyboardProps {
     maxLength?: number;
     longPressMs?: number;
     cycleMs?: number;
+    shiftLockMs?: number;
     setInputMode?: boolean;
     enterLabel?: string;
     ariaLabel?: string;
@@ -16,5 +17,15 @@ export interface CheonjiinKeyboardProps {
     /** 자리 div(display:contents)에 붙는다 */
     className?: string;
     style?: CSSProperties;
+    /** 글자 키 → --cjk-key-font-size (숫자는 px) */
+    fontSize?: number | string;
+    /** 한글 자모 키 → --cjk-ko-font-size */
+    koFontSize?: number | string;
+    /** 기능 키 글자 → --cjk-fn-font-size */
+    fnFontSize?: number | string;
+    /** ⌫ ↵ ␣ ⇧ 아이콘 → --cjk-icon-size */
+    iconSize?: number | string;
+    /** 작은 숫자 · 기호 → --cjk-hint-font-size */
+    hintFontSize?: number | string;
 }
 export function CheonjiinKeyboard(props: CheonjiinKeyboardProps): ReactElement;

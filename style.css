@@ -11,14 +11,14 @@
   --cjk-key-bg:#fff;
   --cjk-fn-bg:#d5dade;
   --cjk-press-bg:#c5cfc9;
-  --cjk-on-bg:#0e3b2c;
-  --cjk-on-ink:#fff;
+  --cjk-accent:#0e3b2c;
   --cjk-ink:#14201b;
-  --cjk-sub-ink:#55625c;
-  --cjk-font-size:17px;
+  --cjk-hint-ink:#55625c;
+  --cjk-key-font-size:22px;
   --cjk-ko-font-size:26px;
-  --cjk-fn-font-size:15px;
-  --cjk-sub-font-size:11px;
+  --cjk-fn-font-size:19px;
+  --cjk-icon-size:36px;
+  --cjk-hint-font-size:12px;
   --cjk-shadow:0 18px 48px rgba(14,59,44,.14);
   --cjk-key-shadow:0 1px 0 rgba(0,0,0,.14);
   flex:none;display:flex;flex-direction:column;gap:var(--cjk-gap);box-sizing:border-box;width:var(--cjk-width);max-width:100%;padding:var(--cjk-pad);
@@ -26,12 +26,13 @@
 }
 .cjk-row{flex:1 1 0;display:flex;gap:var(--cjk-gap);min-height:var(--cjk-key-min-h)}
 .cjk-key{position:relative;flex:1 1 0;min-width:0;display:grid;place-items:center;padding:0;border:0;border-radius:var(--cjk-key-radius);background:var(--cjk-key-bg);box-shadow:var(--cjk-key-shadow);
-  color:var(--cjk-ink);font:inherit;font-size:var(--cjk-font-size);font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  color:var(--cjk-ink);font:inherit;font-size:var(--cjk-key-font-size);font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .cjk-keyboard--ko .cjk-key:not(.cjk-key--fn) .cjk-key__main{font-size:var(--cjk-ko-font-size);font-weight:700}
 .cjk-key--fn{background:var(--cjk-fn-bg);font-size:var(--cjk-fn-font-size)}
-.cjk-key.is-on{background:var(--cjk-on-bg);color:var(--cjk-on-ink)}
-.cjk-key__sub{position:absolute;top:3px;right:6px;font-size:var(--cjk-sub-font-size);font-weight:600;line-height:1;color:var(--cjk-sub-ink)}
-.cjk-key__icon{display:block}
+.cjk-key--half{font-size:calc(var(--cjk-fn-font-size) * .8)}  /* 한 칸을 반씩 나눈 [!#1][한/영] */
+.cjk-key.is-on{color:var(--cjk-accent)}  /* ⇧ 한 번 · 고정 — 바탕은 그대로, 화살표만 강조 색 */
+.cjk-key__sub{position:absolute;top:4px;right:6px;font-size:var(--cjk-hint-font-size);font-weight:600;line-height:1;color:var(--cjk-hint-ink)}
+.cjk-key__icon{display:block;width:var(--cjk-icon-size);height:auto}
 .cjk-key:active{background:var(--cjk-press-bg)}
 .cjk-key:focus{outline:none}
-.cjk-key:focus-visible{outline:2px solid var(--cjk-on-bg);outline-offset:-2px}
+.cjk-key:focus-visible{outline:2px solid var(--cjk-accent);outline-offset:-2px}
