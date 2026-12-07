@@ -71,7 +71,7 @@ test("기호 판 · ↵ 는 onEnter · 바깥에서 칸을 비우면 새로 시�
     const input = new Input();
     let entered = null;
     const kb = createCheonjiinKeyboard({ input, onEnter: (v) => (entered = v) });
-    await tap(kb, "기호"); await tap(kb, "#"); await tap(kb, "숫자"); await tap(kb, "7");
+    await tap(kb, "숫자"); await tap(kb, "기호"); await tap(kb, "#"); await tap(kb, "숫자"); await tap(kb, "7");
     assert.equal(input.value, "#7");
     await tap(kb, "입력");
     assert.equal(entered, "#7");
@@ -82,7 +82,7 @@ test("기호 판 · ↵ 는 onEnter · 바깥에서 칸을 비우면 새로 시�
 test("maxLength 를 넘지 않는다", async () => {
     const input = new Input();
     const kb = createCheonjiinKeyboard({ input, maxLength: 2 });
-    await tap(kb, "기호"); await tap(kb, "숫자"); for (const k of ["1", "2", "3"]) await tap(kb, k);
+    await tap(kb, "숫자"); for (const k of ["1", "2", "3"]) await tap(kb, k);
     assert.equal(input.value, "12");
 });
 test("크기 옵션은 CSS 변수로 — 숫자는 px", () => {
@@ -134,10 +134,20 @@ test("⇧ 는 pointerdown 에서 바뀐다 — click 이 빠져도 두 번이면
     fire("대문자 한 글자", "pointerdown", { button: 0 }); assert.equal(state(), "고정", "click 없이 두 번 닿으면 고정");
     fire("대문자 고정", "click", { detail: 0 }); assert.equal(state(), "꺼짐", "키보드 click 은 누름");
 });
-test("천지인 기호 판 — 세 쪽 넘김(3/3 다음 1/3) · [가] 로 돌아가기 · [123] 숫자 판", async () => {
+test("한글 [!#1] → 숫자 판 · [가] 로 한글 판 — 숫자를 치고 돌아와 한글이 이어진다", async () => {
     const input = new Input();
     const kb = createCheonjiinKeyboard({ input });
-    await tap(kb, "기호");
+    await tap(kb, "숫자"); assert.equal(kb.mode, "num");
+    assert.ok(kb.element.innerHTML.includes(">#+=<"), "숫자 판의 기호 키는 [#+=]");
+    await tap(kb, "1"); await tap(kb, "9");
+    await tap(kb, "한글로"); assert.equal(kb.mode, "ko");
+    await tap(kb, "ㅇ ㅁ"); await tap(kb, "ㅣ");
+    assert.equal(input.value, "19이");
+});
+test("천지인 기호 판 — 숫자 판 [#+=] 로 들어감 · 세 쪽 넘김(3/3 다음 1/3) · [가] 로 돌아가기 · [123] 숫자 판", async () => {
+    const input = new Input();
+    const kb = createCheonjiinKeyboard({ input });
+    await tap(kb, "숫자"); await tap(kb, "기호");
     assert.equal(kb.mode, "ksym");
     assert.equal((kb.element.innerHTML.match(/class="cjk-row"/g) || []).length, 4);
     assert.ok(kb.element.innerHTML.includes(">1/3<"));
@@ -146,7 +156,7 @@ test("천지인 기호 판 — 세 쪽 넘김(3/3 다음 1/3) · [가] 로 돌�
     await tap(kb, "다음 쪽 (3/3)"); assert.ok(kb.element.innerHTML.includes(">1/3<"));
     await tap(kb, "숫자"); assert.equal(kb.mode, "num");
     await tap(kb, "한글로"); assert.equal(kb.mode, "ko");
-    await tap(kb, "기호"); assert.ok(kb.element.innerHTML.includes(">1/3<"), "다시 들어오면 첫 쪽");
+    await tap(kb, "숫자"); await tap(kb, "기호"); assert.ok(kb.element.innerHTML.includes(">1/3<"), "다시 들어오면 첫 쪽");
 });
 test("영문 기호 판 — 두 쪽 넘김 · [ABC] 로 영문 판", async () => {
     const kb = createCheonjiinKeyboard({ input: new Input(), mode: "en" });
@@ -161,6 +171,6 @@ test("기호를 치면 조합이 끊긴다 — 각 + . + ㅣ → 각.ㅣ(받침�
     for (const k of ["ㄱ ㅋ", "ㅣ", "ㆍ"]) await tap(kb, k);
     await tap(kb, "ㄱ ㅋ");
     assert.equal(input.value, "각");
-    await tap(kb, "기호"); await tap(kb, "."); await tap(kb, "한글로"); await tap(kb, "ㅣ");
+    await tap(kb, "숫자"); await tap(kb, "기호"); await tap(kb, "."); await tap(kb, "한글로"); await tap(kb, "ㅣ");
     assert.equal(input.value, "각.ㅣ");
 });

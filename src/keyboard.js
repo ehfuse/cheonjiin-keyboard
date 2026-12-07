@@ -63,6 +63,8 @@ export function createCheonjiinKeyboard(opts) {
     let base = "";
     // 판: ko 천지인 · en 영문 · sym 영문 쪽 기호(두 쪽) · ksym 천지인 쪽 기호(세 쪽) · num 천지인 숫자
     let mode = opts.mode || "ko";
+    // 숫자 · 기호 판에서 [가]/[ABC] 로 돌아갈 글자 판(마지막에 쓴 한글 · 영문)
+    let textMode = mode === "en" || mode === "sym" ? "en" : "ko";
     let page = 0;
     let shift = 0; // 0 꺼짐 · 1 한 번(다음 한 글자) · 2 고정
     let shiftAt = 0;
@@ -103,6 +105,7 @@ export function createCheonjiinKeyboard(opts) {
     };
     const go = (m) => {
         if (m !== "en") shift = 0;
+        if (m === "ko" || m === "en") textMode = m;
         mode = m;
         page = 0;
         render();
@@ -124,7 +127,8 @@ export function createCheonjiinKeyboard(opts) {
         const dot = fnKey(".", ".", () => raw("."));
         const hanEn = fnKey("한/영", mode === "ko" ? "영문으로" : "한글로", () => go(mode === "ko" ? "en" : "ko"));
         const punct = fnKey(".,?!", "문장 부호", () => apply((s, now) => cjCycle(s, ".,?!", now, cycleMs)));
-        const toKo = (w) => fnKey("가", "한글로", () => go("ko"), w);
+        // 숫자 · 천지인 기호 판의 돌아가기 — 들어오기 전 글자 판(한글이면 [가], 영문이면 [ABC])
+        const toKo = (w) => (textMode === "en" ? fnKey("ABC", "영문으로", () => go("en"), w) : fnKey("가", "한글로", () => go("ko"), w));
         const numRow = NUMS.split("").map((n) => ({ label: n, press: () => raw(n) }));
         const S = (ch) => ({ label: esc(ch), aria: ch, press: () => raw(ch) });
         if (mode === "ko") {
@@ -134,16 +138,17 @@ export function createCheonjiinKeyboard(opts) {
                 [v("ㅣ", "ㅣ"), v("ㆍ", "아래아 점"), v("ㅡ", "ㅡ"), back],
                 [c("ㄱㅋ"), c("ㄴㄹ"), c("ㄷㅌ"), ent],
                 [c("ㅂㅍ"), c("ㅅㅎ"), c("ㅈㅊ"), punct],
-                [fnKey("!#1", "기호", () => go("ksym"), 0.5), { ...hanEn, w: 0.5 }, c("ㅇㅁ"), space, at],
+                // [!#1] = 숫자 판(휴대폰 키보드와 같은 흐름 — 숫자 판의 [#+=] 에서 기호 판, 기호 판의 [123] 에서 숫자 판)
+                [fnKey("!#1", "숫자", () => go("num"), 0.5), { ...hanEn, w: 0.5 }, c("ㅇㅁ"), space, at],
             ];
         }
         if (mode === "num") {
-            // 천지인 숫자 판 — 1~9 세 줄 + 0, 오른쪽 기능 열(⌫ ↵ .,?! @), 맨 아랫줄 [!#1][가] 가 한 칸을 반씩
+            // 천지인 숫자 판 — 1~9 세 줄 + 0, 오른쪽 기능 열(⌫ ↵ .,?! @), 맨 아랫줄 [#+=][가] 가 한 칸을 반씩([#+=] 는 기호 판)
             return [
                 [S("1"), S("2"), S("3"), back],
                 [S("4"), S("5"), S("6"), ent],
                 [S("7"), S("8"), S("9"), punct],
-                [fnKey("!#1", "기호", () => go("ksym"), 0.5), toKo(0.5), S("0"), space, at],
+                [fnKey("#+=", "기호", () => go("ksym"), 0.5), toKo(0.5), S("0"), space, at],
             ];
         }
         if (mode === "ksym") {
